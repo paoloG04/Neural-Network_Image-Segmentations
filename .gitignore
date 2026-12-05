@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Pesos de los modelos (demasiado grandes para GitHub)
+*.pth
