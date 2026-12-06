@@ -6,7 +6,7 @@ We train two convolutional neural networks, **U-Net** and **SegNet**, to segment
 
 ## Background
 
-This project builds on an earlier exercise by Santiago Ramírez Delfín: gallbladder segmentation with U-Net and SegNet (`UNET.ipynb`, `SEGNET.ipynb`). As a team, we adapted the same pipeline to a new problem and a new dataset: lung segmentation in chest CT scans. This required reading 16-bit Hounsfield-unit images, applying a lung window, cleaning the data (3 mislabeled masks), retraining both models and evaluating them in full.
+This project builds on an earlier gallbladder segmentation project by Santiago Ramírez Delfín, which used the same two networks, U-Net and SegNet. As a team, we adapted the same pipeline to a new problem and a new dataset: lung segmentation in chest CT scans. This required reading 16-bit Hounsfield-unit images, applying a lung window, cleaning the data (3 mislabeled masks), retraining both models and evaluating them in full.
 
 ## Why this problem matters
 
@@ -44,9 +44,7 @@ We removed the three slices (image + mask) and retrained both models with the re
 | `UNET_Lungs.ipynb` | Lung segmentation with U-Net |
 | `SEGNET_Lungs.ipynb` | Lung segmentation with SegNet (same pipeline, only the model changes) |
 | `2d_images/`, `2d_masks/` | Dataset (264 slices after cleaning) |
-| `lung_stats.csv` | Per-slice statistics included with the Kaggle dataset (not used in the notebooks) |
 | `figures/` | Figures used in this README |
-| `UNET.ipynb`, `SEGNET.ipynb` | Earlier exercise: gallbladder segmentation with the same two models |
 
 The trained weights (`.pth`) are not in the repository because of their size. Running a notebook from top to bottom trains the model again.
 
@@ -67,7 +65,7 @@ The two notebooks follow exactly the same steps, so the comparison is fair:
      - 4 encoder levels with 2 convolutions each;
      - the decoder upsamples with the **max-pooling indices** saved by the encoder (`MaxUnpool2d`), and there are no skip connections.
 
-     The original SegNet has 5 levels, 13 convolutions and Batch Normalization. We kept it at the same depth as our U-Net and within the concepts allowed for the project.
+     The original SegNet has 5 levels, 13 convolutions and Batch Normalization. We kept it at the same depth as our U-Net and as simple as possible, so that the comparison focuses on the main difference between the two networks: skip connections vs. pooling indices.
 3. **Metrics and loss.**
    - Dice and IoU measure the overlap with the real mask.
    - The training loss is BCE + Dice.
